@@ -1,0 +1,11 @@
+const nav=document.querySelector('#nav');
+document.querySelector('.menu-toggle').addEventListener('click',()=>nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
+document.querySelector('#year').textContent=new Date().getFullYear();
+document.querySelectorAll('.filters button').forEach(button=>button.addEventListener('click',()=>{document.querySelector('.filters .active')?.classList.remove('active');button.classList.add('active');const filter=button.dataset.filter;document.querySelectorAll('.dish').forEach(dish=>dish.classList.toggle('hidden',filter!=='all'&&dish.dataset.category!==filter));}));
+const dateInput=document.querySelector('input[name="date"]');
+const setMinDate=()=>{const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());dateInput.min=today.toISOString().slice(0,10);};
+setMinDate();
+const reserveForm=document.querySelector('#reserve');
+addSpamTrap(reserveForm);
+reserveForm.addEventListener('submit',e=>{e.preventDefault();if(!reserveForm.reportValidity())return;submitEnquiry(reserveForm,'restaurant','Thank you! Your reservation request has been emailed to the restaurant. The team will contact you to confirm.');});
